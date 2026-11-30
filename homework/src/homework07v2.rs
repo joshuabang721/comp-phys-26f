@@ -33,8 +33,8 @@ pub fn homework07v2(_rng: &mut ThreadRng) -> () {
     println!("Homework 07v2 start!");
 
     let run_hw07problem1 = false;
-    let run_hw07problem2 = true;
-    let run_hw07problem3 = true;
+    let run_hw07problem2 = false;
+    let run_hw07problem3 = false;
     let run_hw07matlab = true;
 
     if run_hw07problem1 {
