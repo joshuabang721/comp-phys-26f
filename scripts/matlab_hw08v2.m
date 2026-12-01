@@ -136,6 +136,54 @@ hold off;
 
 %%  Nonlinear Korteweg–de Vries equation and soliton trains
 
+x = jsondecode(fileread(paths(32)));
+t = jsondecode(fileread(paths(33)));
+wave0 = jsondecode(fileread(paths(34)));
+wave1 = jsondecode(fileread(paths(35)));
+wave3 = jsondecode(fileread(paths(36)));
+wavesurface = jsondecode(fileread(paths(37)));
+
+figure(8);
+hold on;
+plot(x, wave0);
+plot(x, wave1);
+plot(x, wave3);
+title("Wave Propagation (dt = 0.0001)");
+xlabel("Position");
+ylabel("Wave");
+legend("t = 0", "t = t_B", "t = 3*t_B");
+hold off;
+
+disp("The wave seems to flatten towards the left, with some localized peaks at around x = 0.4. At t = 3*tB, there are around 6 or 7 prominent wave crests.");
+
+figure(9);
+hold on;
+surf(x, t, wavesurface);
+title("Wave Propagation");
+xlabel("Position");
+ylabel("Time");
+zlabel("Wave");
+view(45, 60);
+colormap(jet);
+colorbar;
+shading interp;
+contour3(x, t, wavesurface, 'k');
+hold off;
+
+disp("Seemingly, the two smooth raised portions of the initial cosine curve fold into three or four prominent peaks that travel toward each other. When the two middle peaks meet in the middle, the tall peak on the left seems to absorb the shorter peaks on the right. Eventually, there are a few very prominent crests moving roughly parallel to each other, but if the simulation were to continue then the tall crest in the middle would absorb the others.");
+
+wave3 = jsondecode(fileread(paths(38)));
+
+figure(10);
+hold on;
+plot(x, wave3);
+title("Wave Propagation (dt = 0.00005)");
+xlabel("Position");
+ylabel("Wave");
+legend("t = 3*t_B");
+hold off;
+
+disp("The finer time resolution seems to have made the waves more stable and more resilient to self-interaction or perturbation.");
 
 
 end
