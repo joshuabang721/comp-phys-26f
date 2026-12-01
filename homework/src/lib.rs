@@ -7,6 +7,7 @@ pub mod homework06;
 pub mod homework07;
 pub mod homework07v2;
 pub mod homework08;
+pub mod homework08v2;
 pub mod homework09;
 pub mod homework10;
 pub mod inclass_nov16;
