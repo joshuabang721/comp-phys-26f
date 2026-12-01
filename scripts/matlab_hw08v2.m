@@ -108,7 +108,8 @@ diff15 = jsondecode(fileread(paths(26)));
 diff30 = jsondecode(fileread(paths(27)));
 diff45 = jsondecode(fileread(paths(28)));
 diff60 = jsondecode(fileread(paths(29)));
-peak = jsondecode(fileread(paths(30)));
+peaksim = jsondecode(fileread(paths(30)));
+peakext = jsondecode(fileread(paths(31)));
 
 figure(6);
 hold on;
@@ -125,10 +126,16 @@ hold off;
 
 figure(7);
 hold on;
-plot(t, peak);
+plot(t, peakext);
+plot(t, peaksim);
 title("Peak Concentration (x = 0)");
 xlabel("Time");
 ylabel("Concentration");
+legend("Analytic", "Simulated");
 hold off;
+
+%%  Nonlinear Korteweg–de Vries equation and soliton trains
+
+
 
 end

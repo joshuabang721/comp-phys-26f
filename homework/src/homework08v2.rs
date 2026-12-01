@@ -1,8 +1,8 @@
 use dataio::dataio::{FileDataType, publish_matlab_script, write_data_to_file};
 use rand::rngs::ThreadRng;
-use std::time::Instant;
+use std::{f64::consts::PI, time::Instant};
 
-const PATHS: [&str; 30] = [
+const PATHS: [&str; 31] = [
     "output\\output_hw08\\p1_space.json",
     "output\\output_hw08\\p1_dt06_time.json",
     "output\\output_hw08\\p1_dt06_wave00.json",
@@ -32,7 +32,8 @@ const PATHS: [&str; 30] = [
     "output\\output_hw08\\p2_diffusion30.json",
     "output\\output_hw08\\p2_diffusion45.json",
     "output\\output_hw08\\p2_diffusion60.json",
-    "output\\output_hw08\\p2_peak.json",
+    "output\\output_hw08\\p2_peaksim.json",
+    "output\\output_hw08\\p2_peakext.json",
 ];
 
 pub fn homework08v2(_rng: &mut ThreadRng) -> () {
@@ -212,7 +213,7 @@ fn hw08_problem2() -> () {
         .unzip::<f64, f64, Vec<f64>, Vec<f64>>();
 
     let mut i = 24;
-    let u0_n = t_n
+    let peak_sim = t_n
         .iter()
         .enumerate()
         .scan(u0_j, |un_j, (n, _)| {
@@ -251,6 +252,9 @@ fn hw08_problem2() -> () {
                         };
                         Some(*unj)
                     })
+                    .collect::<Vec<f64>>()
+                    .into_iter()
+                    .rev()
                     .collect::<Vec<f64>>();
             }
             if nplot.contains(&n) {
@@ -259,11 +263,14 @@ fn hw08_problem2() -> () {
             }
             Some(un_j[jplot])
         })
-        .collect::<Vec<f64>>()
-        .into_iter()
-        .rev()
         .collect();
-    write_data_to_file::<Vec<f64>>(&u0_n, PATHS[29], FileDataType::Json);
+    write_data_to_file::<Vec<f64>>(&peak_sim, PATHS[29], FileDataType::Json);
+
+    let peak_exact = t_n
+        .iter()
+        .map(|&t| 1.0 / (1.0 + 4.0 * dee * t / (w * w)).sqrt())
+        .collect();
+    write_data_to_file::<Vec<f64>>(&peak_exact, PATHS[30], FileDataType::Json);
 
     let hw8q2_duration = hw8q2_start.elapsed();
     println!(
@@ -276,9 +283,30 @@ fn hw08_problem3() -> () {
     let hw8q3_start = Instant::now();
     println!("Hw 08v2 problem 3 start!");
 
+    let del = 0.022;
+
+    let n = 256;
+    let minx = 0.0;
+    let maxx = 2.0;
+    let dx = 2.0 / (n as f64);
+    let numx = ((maxx - minx) / dx).ceil() as usize;
+    let x_j = (0..=numx).map(|j| minx + (j as f64) * dx).collect();
+    write_data_to_file::<Vec<f64>>(&x_j, PATHS[31], FileDataType::Json);
+
+    let tb = 1.0 / PI;
+    let maxt = 6.0 * tb;
+    let dt = 0.0001;
+    let numt = (maxt / dt).ceil() as usize;
+    let t_n = (0..=numt).map(|n| (n as f64) * dt).collect();
+    write_data_to_file::<Vec<f64>>(&t_n, PATHS[32], FileDataType::Json);
+
+    let u0_x = x_j.iter().map(|&x| (PI * x).cos()).collect::<Vec<f64>>();
+
+    // write_data_to_file::<Vec<Vec<f64>>>(&u_n_j, PATHS[33], FileDataType::Json);
+
     let hw8q3_duration = hw8q3_start.elapsed();
     println!(
-        "Hw 08v2 problem 3finish! Time elapsed: {:?}",
+        "Hw 08v2 problem 3 finish! Time elapsed: {:?}",
         hw8q3_duration
     );
 }
