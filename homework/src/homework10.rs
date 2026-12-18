@@ -39,9 +39,9 @@ pub fn homework10(rng: &mut ThreadRng) -> () {
     let hw10_start = Instant::now();
     println!("Homework 10 start!");
 
-    let run_hw10problem1 = true;
-    let run_hw10problem2 = true;
-    let run_hw10problem3 = true;
+    let run_hw10problem1 = false;
+    let run_hw10problem2 = false;
+    let run_hw10problem3 = false;
     let run_hw10matlab = true;
 
     if run_hw10problem1 {
