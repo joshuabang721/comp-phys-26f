@@ -340,7 +340,7 @@ fn hw07_problem3() -> () {
         .enumerate()
         .scan(
             (x0_i.clone(), v0_i.clone(), a_i(&x0_i, &v0_i)),
-            |(xt_i, vt_i, at_i), (n, tn)| {
+            |(xt_i, vt_i, at_i), (n, _)| {
                 if n != 0 {
                     for (i, &ati) in at_i.iter().enumerate() {
                         xt_i[i] = xt_i[i] + vt_i[i] * dt + 0.5 * ati * dt * dt;

@@ -15,11 +15,12 @@ pub fn homework1(rng: &mut ThreadRng) -> () {
     let hw1_start = Instant::now();
     println!("Homework 1 start!");
 
-    let run_hw1question1 = true;
-    let run_hw1question2 = true;
-    let run_hw1question3 = true;
-    let run_hw1question4 = true;
-    let run_hw1matlab = true;
+    let run_hw1question1 = false;
+    let run_hw1question2 = false;
+    let run_hw1question3 = false;
+    let run_hw1question4 = false;
+    let run_hw1matlab = false;
+    let run_mechsysproject = true;
 
     if run_hw1question1 {
         hw1_question1(rng);
@@ -39,6 +40,15 @@ pub fn homework1(rng: &mut ThreadRng) -> () {
             "matlab_hw1",
             "output\\output_hw1\\hw1_document.pdf",
             PATHS.to_vec(),
+        );
+    }
+    if run_mechsysproject {
+        let mechsys_paths: [&str; 0] = [];
+        publish_matlab_script(
+            "scripts\\mechsys_project.m",
+            "mechsys_project",
+            "output\\output_hw01\\mechsys_project.pdf",
+            mechsys_paths.to_vec(),
         );
     }
 

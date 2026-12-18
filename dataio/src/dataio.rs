@@ -34,7 +34,7 @@ where
 
 pub fn publish_matlab_script(script: &str, function: &str, pdfdoc: &str, paths: Vec<&str>) -> () {
     let matlab_start = Instant::now();
-    println!("Matlab start!");
+    println!("Matlab {} start!", script);
 
     let paths_path = "dataio\\paths.json";
     write_data_to_file(&paths, paths_path, FileDataType::Json);
@@ -42,16 +42,21 @@ pub fn publish_matlab_script(script: &str, function: &str, pdfdoc: &str, paths: 
     let args = [
         "-batch",
         &format!(
-            "addpath(\\\"scripts\\\");addpath(\\\"output\\\");p = publish(\\\"{}\\\", format='pdf', outputDir='output', codeToEvaluate='{}(\\\"{}\\\")');movefile(p, fullfile(pwd, \\\"{}\\\"));",
+            "addpath(\\\"scripts\\\");
+            addpath(\\\"output\\\");
+            p = publish(\\\"{}\\\", format='pdf', outputDir='output', codeToEvaluate='{}(\\\"{}\\\")'); 
+            movefile(p, fullfile(pwd, \\\"{}\\\"));",
             script, function, paths_path, pdfdoc
         ),
     ];
-    let _ = Command::new("matlab").args(args).status();
-
+    let status = Command::new("matlab").args(args).status();
     remove_file(paths_path).unwrap();
 
     let matlab_duration = matlab_start.elapsed();
-    println!("Matlab finish! Time elapsed: {:?}", matlab_duration);
+    println!(
+        "Matlab {} finish!\nStatus: {:?}\nTime elapsed: {:?}",
+        script, status, matlab_duration
+    );
 }
 
 pub enum FileDataType {

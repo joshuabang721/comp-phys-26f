@@ -24,8 +24,7 @@ pub fn homework07(_rng: &mut ThreadRng) -> () {
 
     let run_hw07inclass1 = false;
     let run_hw07inclass2 = false;
-    let run_hw07question1 = false;
-    let run_hw07question2 = false;
+
     let run_hw07matlab = false;
 
     if run_hw07inclass1 {
@@ -217,11 +216,11 @@ pub(super) mod hw07_inclass2 {
 
 fn velocity_verlet<T, F>(dt: f64, x0: T, v0: T, a: F, n_max: usize) -> (Vec<T>, Vec<T>)
 where
-    T: Clone + Copy + Default + ops::Add<Output = T> + ops::Mul<f64, Output = T>,
+    T: Clone + Copy + ops::Add<Output = T> + ops::Mul<f64, Output = T>,
     F: Fn(T) -> T,
 {
     (0..=n_max)
-        .scan((T::default(), T::default()), |(x_n, v_n), n| {
+        .scan((x0, v0), |(x_n, v_n), n| {
             if n != 0 {
                 let a_nm1 = a(*x_n);
                 *x_n = *x_n + *v_n * dt + a_nm1 * 0.5 * dt * dt;
@@ -231,17 +230,4 @@ where
             Some((*x_n, *v_n))
         })
         .unzip::<T, T, Vec<T>, Vec<T>>()
-}
-
-fn hw07_question1() -> () {
-    let hw07q1_start = Instant::now();
-    println!("Hw 07 question 1 start!");
-
-    // let accel = ||;
-
-    let hw07q1_duration = hw07q1_start.elapsed();
-    println!(
-        "Hw 07 question 1 finish! Time elapsed: {:?}",
-        hw07q1_duration
-    );
 }

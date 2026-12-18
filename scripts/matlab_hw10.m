@@ -6,34 +6,139 @@ function matlab_hw10(pathstr)
 
 paths = string(jsondecode(fileread(pathstr)));
 
-%%  Problem 1: Crank-Nicolson method for the diffusion equation.
+%%  Problem 1. PCA of noisy period-four Ising configurations
 
-x = jsondecode(fileread(paths(1)));
-t = jsondecode(fileread(paths(2)));
-u_x = jsondecode(fileread(paths(3)));
-u_0 = jsondecode(fileread(paths(4)));
+p08_eigval_la = jsondecode(fileread(paths(3)));
+p08_eigvec_uia = jsondecode(fileread(paths(4)));
+p08_letcord_z1n = jsondecode(fileread(paths(5)));
+p08_letcord_z2n = jsondecode(fileread(paths(6)));
+p08_retvar_f2 = jsondecode(fileread(paths(7)));
+p30_letcord_z1n = jsondecode(fileread(paths(11)));
+p30_letcord_z2n = jsondecode(fileread(paths(12)));
+p30_retvar_f2 = jsondecode(fileread(paths(13)));
+p50_letcord_z1n = jsondecode(fileread(paths(17)));
+p50_letcord_z2n = jsondecode(fileread(paths(18)));
+p50_retvar_f2 = jsondecode(fileread(paths(19)));
 
 figure(1);
 hold on;
-for i = 1:5
-    plot(x,squeeze(u_x(i,:)));
-end
-title("Diffusion Profile over Time");
-xlabel("Position");
-ylabel("Diffusion");
-legend("t = 0","t = 15","t = 30","t = 45","t = 60");
+grid on;
+grid minor;
+plot(p08_eigval_la);
+title("Full Eigenvalue Spectrum (p = 0.08)");
+xlabel("Eigenvalue Index α");
+ylabel("Eigenvalue λ_α");
 hold off;
 
-w = 10;
-D = 0.5;
+disp("The two leading modes have a periodicity of four site indices. This reflects the original periodic configuration (++--++--...), which had a periodicity of 4 sites. The two leading modes dominate because the original periodic configuration, along with its four possible shifts, have a parity of two, and they can all be represented with two independent modes.");
+
 figure(2);
 hold on;
-plot(t,1 ./ sqrt(1 + 4.*D.*t./(w*w)),LineWidth=2);
-plot(t,u_0,LineWidth=1);
-title("Peak Diffusion  over Time");
-xlabel("Time");
-ylabel("Diffusion");
-legend("True","Simulated");
+grid on;
+grid minor;
+plot(p08_eigvec_uia(:,1));
+plot(p08_eigvec_uia(:,2));
+title("Two Leading Eigenvectors (p = 0.08)");
+xlabel("Site Index i");
+ylabel("Eigenvector u_αi");
+legend("First Eigenvector (α = 1)", "Second Eigenvector (α = 2)");
 hold off;
+
+figure(3);
+hold on;
+grid on;
+grid minor;
+plot(p08_letcord_z1n, p08_letcord_z2n, 'o');
+title("Latent Coordinates (PCA, p = 0.08, f = " + p08_retvar_f2 + ")");
+xlabel("Z1");
+ylabel("Z2");
+hold off;
+
+figure(4);
+hold on;
+grid on;
+grid minor;
+plot(p30_letcord_z1n, p30_letcord_z2n, 'o');
+title("Latent Coordinates (PCA, p = 0.30, f = " + p30_retvar_f2 + ")");
+xlabel("Z1");
+ylabel("Z2");
+hold off;
+
+figure(5);
+hold on;
+grid on;
+grid minor;
+plot(p50_letcord_z1n, p50_letcord_z2n, 'o');
+title("Latent Coordinates (PCA, p = 0.50, f = " + p50_retvar_f2 + ")");
+xlabel("Z1");
+ylabel("Z2");
+hold off;
+
+disp("The four translated patterns is indicative of the original periodic configuration (++--++--...), which similarly had four-fold periodicity. As a bigger fraction of the original configuration is flipped, more of that periodic structure is lost to random noise, so the four-fold symmetry is weakened.");
+
+%%  Problem 2. Train a linear autoencoder on the same data
+
+s0orig = jsondecode(fileread(paths(22)));
+s1orig = jsondecode(fileread(paths(23)));
+s0rec = jsondecode(fileread(paths(24)));
+s1rec = jsondecode(fileread(paths(25)));
+z1 = jsondecode(fileread(paths(26)));
+z2 = jsondecode(fileread(paths(27)));
+loss = jsondecode(fileread(paths(28)));
+
+lossPCA = 0.5 * sum(p08_eigval_la(3:end));
+
+figure(6);
+hold on;
+grid on;
+grid minor;
+plot(loss);
+yline(lossPCA);
+title("Reconstruction Loss");
+xlabel("Iteration k");
+ylabel("Loss L");
+legend("AE Loss", "PCA Loss Lower Bound");
+hold off;
+
+disp("L(k = 0) = " + loss(1));
+disp("L(k = 100) = " + loss(101));
+disp("L(k = 300) = " + loss(301));
+disp("L(k = 600) = " + loss(601));
+
+figure(7);
+hold on;
+grid on;
+grid minor;
+plot(s0orig);
+plot(s0rec);
+title("Noisy Spin Configuration 0");
+xlabel("Lattice Index i");
+ylabel("Spin");
+legend("Original Configuration", "Autoencoder Reconstruction");
+hold off;
+
+figure(8);
+hold on;
+grid on;
+grid minor;
+plot(s1orig);
+plot(s1rec);
+title("Noisy Spin Configuration 1");
+xlabel("Lattice Index i");
+ylabel("Spin");
+legend("Original Configuration", "Autoencoder Reconstruction");
+hold off;
+
+figure(9);
+hold on;
+grid on;
+grid minor;
+plot(z1, z2, 'o');
+title("Latent Coordinates (AE)");
+xlabel("Z1");
+ylabel("Z2");
+hold off;
+
+
 
 end
